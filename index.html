@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse – User Activity Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="#home" class="logo">Pulse</a>
+    <nav>
+      <a href="#tracker">Tracker</a>
+      <a href="#movies">Movie night</a>
+      <a href="#footer">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <h1>Know where your day actually went.</h1>
+      <p>Log what you do, see the minutes add up, and end the evening with a good movie.</p>
+      <div class="hero-actions">
+        <a href="#tracker" class="btn btn-primary">Log an activity</a>
+        <a href="#movies" class="btn btn-ghost">Pick a movie</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="heroCount">0</strong><span>activities logged</span></div>
+        <div><strong id="heroHours">0h</strong><span>time tracked</span></div>
+        <div><strong id="heroTop">–</strong><span>top category</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKER -->
+  <section class="banner banner-tracker">
+    <h2>Activity tracker</h2>
+  </section>
+  <main class="section" id="tracker">
+    <div class="grid-2">
+      <form id="activityForm" class="panel">
+        <h3>New activity</h3>
+        <label>What did you do?
+          <input type="text" id="name" placeholder="e.g. Morning run" required maxlength="60">
+        </label>
+        <label>Category
+          <select id="category">
+            <option>Work</option>
+            <option>Fitness</option>
+            <option>Learning</option>
+            <option>Social</option>
+            <option>Leisure</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>Minutes
+            <input type="number" id="minutes" min="1" max="1440" value="30" required>
+          </label>
+          <label>Date
+            <input type="date" id="date" required>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">Add activity</button>
+      </form>
+
+      <div class="panel">
+        <h3>Time by category</h3>
+        <div id="bars" class="bars"></div>
+      </div>
+    </div>
+
+    <div class="panel list-panel">
+      <div class="list-head">
+        <h3>Recent activity</h3>
+        <div class="filters" id="filters"></div>
+      </div>
+      <ul id="activityList" class="activity-list"></ul>
+      <p id="empty" class="empty" hidden>Nothing logged yet. Add your first activity above.</p>
+      <button id="clearAll" class="btn btn-link">Clear all</button>
+    </div>
+  </main>
+
+  <!-- MOVIES -->
+  <section class="banner banner-movies">
+    <h2>Movie night</h2>
+  </section>
+  <section class="section" id="movies">
+    <div class="movie-bar">
+      <p>Pick a genre, or let Pulse choose. Watched movies are added to your tracker.</p>
+      <div class="filters" id="genreFilters"></div>
+      <button id="randomMovie" class="btn btn-accent">Surprise me</button>
+    </div>
+    <div id="movieGrid" class="movie-grid"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">Pulse</a>
+        <p>A simple tracker for people who like to see their time clearly.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#tracker">Tracker</a>
+        <a href="#movies">Movie night</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:hello@pulse.app">hello@pulse.app</a>
+        <a href="#home">Back to top</a>
+      </div>
+    </div>
+    <p class="copy">&copy; <span id="year"></span> Pulse. All rights reserved.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
